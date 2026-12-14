@@ -8,11 +8,13 @@ Local WebSocket: `ws://127.0.0.1:<port>` (the mod is the server). The mod takes 
   "vessel":"Jeb 1","situation":"Flying",
   "altitude":1234.5,"altitudeSurface":1234.5,"altitudeSeaLevel":2400,"altitudeMode":"surface","onPad":false,"paused":false,"speedSurface":210.2,"speedOrbital":230.0,"speed":210.2,"speedMode":"surface","heading":272.4,"stageCount":3,"stageReady":true,
   "apoapsis":80000,"periapsis":-500000,"timeToApoapsis":120,
-  "deltaV":3200,"fuelPct":0.82,"throttle":0.5,"ec":410,"ecMax":500,"mp":30,"mpMax":60,
+  "deltaV":3200,"fuelPct":0.82,"fuel":12.3,"fuelMax":15,"throttle":0.5,"ec":410,"ecMax":500,"mp":30,"mpMax":60,
   "sas":true,"sasMode":"Prograde","sasAvailable":"StabilityAssist,Prograde","rcs":false,"gear":false,"lights":false,
   "timeWarp":1,"timeWarpIndex":0,"timeWarpLevels":11
 }}
 ```
+`fuelPct` is the share of the engines' propellants left in the vessel (0 to 1); `fuel` and `fuelMax` are the same quantity and its capacity, in tonnes (they may be absent: older mod).
+
 `apoapsis` and `periapsis` are `null` while the vessel is on the ground. `sasAvailable` lists, comma-separated, the SAS modes the game would accept right now (a string: the game's serializer tags arrays with `$type`/`$values`). Altitudes are in m, speeds in m/s, times in s.
 
 ## Client -> mod

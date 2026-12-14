@@ -148,8 +148,27 @@ namespace Ksp2StreamDeck
 				["nodeTime"] = node == null ? 0.0 : Safe("nodeTime", () => node.Time - game.UniverseModel.UniverseTime, 0.0),
 				["nodeDv"] = node == null ? 0.0 : Safe("nodeDv", () => node.BurnRequiredDV, 0.0),
 			};
+			// Quantite d'ergols (memes reservoirs que FuelPercentage); champs absents si le jeu ne les donne pas
+			if (Safe("fuelAmount", () => FuelAmount(v, out double fuel, out double fuelMax) ? new[] { fuel, fuelMax } : null, null) is double[] q)
+			{
+				t["fuel"] = q[0];
+				t["fuelMax"] = q[1];
+			}
 			LogSasChange(t);
 			return t;
+		}
+
+		// Le detail par ressource n'est pas public: on lit le dictionnaire que le jeu remplit pour calculer FuelPercentage
+		private static readonly System.Reflection.FieldInfo FuelField =
+			typeof(VesselComponent).GetField("fuelCapacity", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+		private static bool FuelAmount(VesselComponent v, out double stored, out double capacity)
+		{
+			stored = 0; capacity = 0;
+			if (!(FuelField?.GetValue(v) is System.Collections.IDictionary resources)) return false;
+			foreach (object value in resources.Values)
+				if (value is ContainedResourceData data) { stored += data.StoredUnits; capacity += data.CapacityUnits; }
+			return true;
 		}
 
 		// Diagnostic SAS: une ligne a chaque changement (ce que fait le joueur dans le jeu, pas seulement nos commandes)
