@@ -13,7 +13,7 @@ KSP2 Redux (this mod)  <-- JSON over WebSocket, 127.0.0.1 -->  Flight Program (S
 ## Requirements
 
 - Kerbal Space Program 2 with **Redux** installed
-- To use a Stream Deck: the Stream Deck app (6.9 or later) and the **Flight Program** plugin, installed from the Elgato Marketplace
+- To use a Stream Deck: the Stream Deck app (7.1 or later) and the **Flight Program** plugin, installed from the Elgato Marketplace
 
 ## Which download do I need?
 
