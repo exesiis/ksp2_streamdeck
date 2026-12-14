@@ -10,6 +10,10 @@ KSP2 Redux (this mod)  <-- JSON over WebSocket, 127.0.0.1 -->  Flight Program (S
 
 > Unofficial. Not affiliated with, endorsed by or sponsored by Intercept Games, Take-Two Interactive or Elgato.
 
+## Download
+
+**[Download the latest version](https://github.com/exesiis/ksp2_streamdeck/releases/latest)**: there are two zips under *Assets*, see [Which download do I need?](#which-download-do-i-need). Playing Kerbal Space Program 1? Get [ksp_streamdeck](https://github.com/exesiis/ksp_streamdeck) instead.
+
 ## Requirements
 
 - Kerbal Space Program 2 with **Redux** installed
