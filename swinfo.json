@@ -5,7 +5,7 @@
 	"author": "exesis",
 	"description": "Exposes flight telemetry and receives commands for a Stream Deck + or 15-key model (local WebSocket on 127.0.0.1, port 8765 and up).",
 	"source": "https://github.com/exesiis/ksp2_streamdeck",
-	"version": "0.3.2",
+	"version": "0.3.3",
 	"main_assembly": "Ksp2StreamDeck.dll",
 	"ksp2_version": { "min": "0.0.0", "max": "*" }
 }

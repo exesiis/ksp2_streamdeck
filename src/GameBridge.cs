@@ -57,6 +57,10 @@ namespace Ksp2StreamDeck
 				return first;
 			}, null);
 
+			// Le jeu ne recalcule le carburant que sur demande (son interface le fait quand elle l'affiche):
+			// sans cet appel, FuelPercentage peut rester a 0
+			Safe("fuelRefresh", () => { v.RefreshFuelPercentages(); return true; }, false);
+
 			// Niveaux de warp que le jeu autorise maintenant (altitude, poussee, physique): index maximal
 			int warpMax = Safe("warpMax", () => { bool phys; return game.ViewController.TimeWarp.GetMaxRateIndex(true, out phys); }, 0);
 
@@ -111,7 +115,8 @@ namespace Ksp2StreamDeck
 				["apps"] = appsOpen,
 				["timeToApoapsis"] = Safe("tAp", () => ((IPatchedOrbit)v.Orbiter.PatchedConicsOrbit).TimeToAp, 0.0),
 				["deltaV"] = Safe("dv", () => v.VesselDeltaV.TotalDeltaVActual, 0.0),
-				["fuelPct"] = Safe("fuel", () => v.FuelPercentage, 0.0),
+				// Le jeu donne 0 a 100; le protocole attend 0 a 1
+				["fuelPct"] = Safe("fuel", () => v.FuelPercentage / 100.0, 0.0),
 				["throttle"] = Safe("throttle", () => (double)v.flightCtrlState.mainThrottle, 0.0),
 				["ec"] = Stored(ecId, "ec"),
 				["ecMax"] = Capacity(ecId, "ec"),
